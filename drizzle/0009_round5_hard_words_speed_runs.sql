@@ -1,0 +1,36 @@
+CREATE TABLE hard_words (
+  word_id INTEGER PRIMARY KEY,
+  cause TEXT NOT NULL DEFAULT '',
+  confuse_word TEXT NOT NULL DEFAULT '',
+  confuse_meaning TEXT NOT NULL DEFAULT '',
+  confuse_pos TEXT NOT NULL DEFAULT '',
+  confuse_word_id INTEGER NOT NULL DEFAULT 0,
+  note TEXT NOT NULL DEFAULT '',
+  tip TEXT NOT NULL DEFAULT '',
+  streak INTEGER NOT NULL DEFAULT 0,
+  kinds_done TEXT NOT NULL DEFAULT '[]',
+  correct_total INTEGER NOT NULL DEFAULT 0,
+  wrong_total INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'active',
+  manual INTEGER NOT NULL DEFAULT 0,
+  graduated_at INTEGER NOT NULL DEFAULT 0,
+  diagnosed_at INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL DEFAULT 0
+);
+--> statement-breakpoint
+CREATE TABLE speed_runs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  mode TEXT NOT NULL DEFAULT 'mixed',
+  seconds INTEGER NOT NULL DEFAULT 60,
+  answered INTEGER NOT NULL DEFAULT 0,
+  correct INTEGER NOT NULL DEFAULT 0,
+  wrong INTEGER NOT NULL DEFAULT 0,
+  score INTEGER NOT NULL DEFAULT 0,
+  best_combo INTEGER NOT NULL DEFAULT 0,
+  title TEXT NOT NULL DEFAULT '',
+  state TEXT NOT NULL DEFAULT '{}',
+  finished INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL DEFAULT 0
+);

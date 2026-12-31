@@ -1,0 +1,43 @@
+ALTER TABLE exams ADD COLUMN draft TEXT NOT NULL DEFAULT '';
+--> statement-breakpoint
+CREATE TABLE readings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL DEFAULT '',
+  level TEXT NOT NULL DEFAULT '',
+  theme TEXT NOT NULL DEFAULT '',
+  passage TEXT NOT NULL DEFAULT '',
+  passage_cn TEXT NOT NULL DEFAULT '',
+  target_words TEXT NOT NULL DEFAULT '[]',
+  missing_words TEXT NOT NULL DEFAULT '[]',
+  questions TEXT NOT NULL DEFAULT '[]',
+  cloze TEXT NOT NULL DEFAULT '[]',
+  result TEXT NOT NULL DEFAULT '',
+  score INTEGER NOT NULL DEFAULT -1,
+  created_at INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL DEFAULT 0
+);
+--> statement-breakpoint
+CREATE TABLE spelling_runs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  mode TEXT NOT NULL DEFAULT 'listen',
+  seconds INTEGER NOT NULL DEFAULT 90,
+  total INTEGER NOT NULL DEFAULT 0,
+  correct INTEGER NOT NULL DEFAULT 0,
+  wrong INTEGER NOT NULL DEFAULT 0,
+  score INTEGER NOT NULL DEFAULT 0,
+  best_combo INTEGER NOT NULL DEFAULT 0,
+  title TEXT NOT NULL DEFAULT '',
+  state TEXT NOT NULL DEFAULT '{}',
+  finished INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL DEFAULT 0
+);
+--> statement-breakpoint
+CREATE TABLE study_records (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  kind TEXT NOT NULL DEFAULT '',
+  title TEXT NOT NULL DEFAULT '',
+  payload TEXT NOT NULL DEFAULT '{}',
+  created_at INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL DEFAULT 0
+);
